@@ -95,6 +95,35 @@ button,select,input{font:inherit;color:inherit}
 #toast .ib{height:32px;color:var(--accent);font-size:13px}
 #menu{display:none;top:62px;right:10px;flex-direction:column;align-items:stretch;z-index:8}
 #menu .ib{justify-content:flex-start;font-size:13px}
+#quiz{top:62px;left:10px;display:none;flex-direction:column;align-items:stretch;gap:6px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 140px);padding:8px 12px 10px;font-size:14px;line-height:1.8;z-index:4;-webkit-user-select:text;user-select:text}
+#quiz.mini{padding:3px;width:auto}
+#quiz.mini .ib{font-size:13px;height:34px;color:var(--accent)}
+#quiz .qhead{display:flex;align-items:center;gap:6px}
+#quiz .qhead b{color:var(--accent);font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quiz .qhead .ib{min-width:30px;height:30px}
+#quiz .qhead select{background:#0f1318;border:1px solid var(--line);border-radius:7px;height:28px;font-size:12px}
+#quiz .qsc{font:12px ui-monospace,monospace;color:var(--muted);direction:ltr}
+#quiz .qbody{overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:0}
+#quiz .qtext{font-size:15px}
+#quiz bdi{white-space:nowrap}
+#quiz .fx{text-align:right;font-size:13.5px;color:#dfe5ec}
+#quiz .qopts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qo{display:flex;align-items:center;gap:8px;height:42px;border:1px solid var(--line);background:#161b22;border-radius:10px;cursor:pointer;font:15px ui-monospace,monospace;padding:0 10px}
+.qo:hover:not(:disabled){border-color:var(--accent)}
+.qo .ql{font:12px "IBM Plex Sans Arabic",sans-serif;color:var(--muted);width:20px;height:20px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center}
+.qo.ok{background:rgba(61,220,132,.18);border-color:var(--pos)}.qo.bad{background:rgba(255,90,95,.18);border-color:var(--neg)}.qo:disabled{cursor:default}
+.qfb{padding:4px 10px;border-radius:8px;font-size:13px}.qfb.ok{background:rgba(61,220,132,.12);color:#9ff0c2}.qfb.bad{background:rgba(255,90,95,.12);color:#ffc2c4}
+.qsteps{margin:0;padding-inline-start:22px;font-size:13.5px}.qsteps li{cursor:pointer;padding:2px 4px;border-radius:6px}.qsteps li:hover{background:#1c222b}.qsteps b{color:var(--accent)}
+.qlive{background:#0f1318;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}.qlive b{color:var(--pos);font-family:ui-monospace,monospace}
+.qbtns{display:flex;flex-wrap:wrap;gap:5px}.qbtns .sb{height:32px;font-size:12.5px}.qbtns .nx{margin-inline-start:auto;color:var(--accent)}
+.qcalc{display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--line);padding-top:8px}
+.qcalc .crow{display:flex;gap:4px}.qcalc input{flex:1;min-width:0;height:36px;background:#0f1318;border:1px solid var(--line);border-radius:8px;padding:0 8px;font:15px ui-monospace,monospace;user-select:text}
+.qcalc .crow .sb{height:36px;min-width:40px}
+.cout{font:16px ui-monospace,monospace;color:var(--pos);min-height:22px}.cout.err{color:var(--neg);font-size:13px}
+.ckeys{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.ckeys .sb{height:32px;font:14px ui-monospace,monospace}
+.qcalc small,.qlive small{color:var(--muted);font-size:11.5px}
+.ib.qbtn{color:var(--accent)}
+@media (max-width:760px){ #quiz{top:56px;left:6px;width:calc(100% - 12px);max-height:52%;font-size:13px;padding:6px 8px 8px} #quiz .qtext{font-size:14px} .qo{height:38px;font-size:14px} .ckeys .sb{height:30px} #bQuiz .lbl{display:none} #topbar{max-width:calc(100% - 12px);overflow-x:auto;scrollbar-width:none} }
 #ghost{position:fixed;pointer-events:none;z-index:50;display:none;opacity:.9}
 @media (max-width:640px){
   .ib{min-width:36px;height:38px;padding:0 6px}
@@ -124,6 +153,7 @@ button,select,input{font:inherit;color:inherit}
       <optgroup label="دارات متكاملة"><option value="reg">منظم 7805</option><option value="t555">وامض 555</option><option value="and">بوابة AND</option><option value="opamp">مضخم LM358 غير عاكس</option></optgroup>
       <option value="clear">لوحة فارغة</option>
     </select>
+    <button class="ib qbtn" id="bQuiz" title="تمارين مقاومات مع سكيما">📝<span class="lbl"> تمارين</span></button>
     <span class="sep"></span>
     <select id="speed" title="سرعة الزمن"></select>
     <button class="ib" id="bUndo" title="تراجع (Ctrl+Z)">↶</button><button class="ib" id="bRedo" title="إعادة (Ctrl+Y)">↷</button>
@@ -136,6 +166,7 @@ button,select,input{font:inherit;color:inherit}
   <div class="pill" id="ctx"></div>
   <div class="pill" id="drawer"></div>
   <div class="pill" id="info"></div>
+  <div class="pill" id="quiz"></div>
   <div class="pill" id="toast"></div>
   <div class="pill" id="menu"><button class="ib" id="mLink">🔗 نسخ رابط الدارة</button><button class="ib" id="mSave">💾 حفظ كملف</button><button class="ib" id="mOpen">📂 فتح ملف</button><input type="file" id="mFile" accept=".json,application/json" hidden></div>
 </main>
@@ -661,8 +692,9 @@ function fitView(){
   if (!b){ view.s=1.2; view.ox=r.width/2-10*GRID*1.2; view.oy=r.height/2-6*GRID*1.2; return; }
   const pad=r.width<640?7:8, w=(b.x1-b.x0+pad)*GRID, h=(b.y1-b.y0+pad)*GRID;
   // keep clear of the explanation card: beside it on wide screens, below it on phones
-  const card = infoEl.style.display==='flex' && !infoEl.classList.contains('mini'), wide=r.width>760;
-  const inf = card&&wide ? infoEl.offsetWidth+16 : 0, top = card&&!wide ? Math.max(0,infoEl.offsetTop+infoEl.offsetHeight-40) : 0;
+  const qc=document.getElementById('quiz'), cardEl = qc && qc.style.display==='flex' && !qc.classList.contains('mini') ? qc : infoEl;
+  const card = cardEl.style.display==='flex' && !cardEl.classList.contains('mini'), wide=r.width>760;
+  const inf = card&&wide ? cardEl.offsetWidth+16 : 0, top = card&&!wide ? Math.max(0,cardEl.offsetTop+cardEl.offsetHeight-40) : 0;
   view.s=Math.max(0.3,Math.min(2.4,Math.min((r.width-inf)/w,(r.height-60-top)/h)));
   view.ox=inf+(r.width-inf)/2-(b.x0+b.x1)/2*GRID*view.s; view.oy=top+(r.height-40-top)/2-(b.y0+b.y1)/2*GRID*view.s;
 }
@@ -885,7 +917,8 @@ function compText(c){
   return D.unit ? fmt(c.value,D.unit) : '';
 }
 function compLabel(c){
-  const txt=compText(c); if (!txt) return;
+  let txt=compText(c); if (!txt) return;
+  if (quiz && (c.type==='R'||c.type==='V')) txt=c.label+' = '+txt;
   const f=footprint(c);
   ctx.font='12px ui-monospace,monospace'; ctx.direction='ltr'; ctx.textBaseline='middle'; ctx.fillStyle='#c9d1db';
   if (f.x1-f.x0 >= f.y1-f.y0){ ctx.textAlign='center'; ctx.fillText(txt, (f.x0+f.x1)/2*GRID, f.y0*GRID-10); }
@@ -923,6 +956,8 @@ function draw(){
     ctx.shadowBlur=0;
   }
   comps.forEach(drawComp);
+  if (quizHL.size){ const pulse=0.55+0.45*Math.sin(performance.now()/260); ctx.save(); ctx.strokeStyle=`rgba(245,184,61,${pulse})`; ctx.lineWidth=2.5; ctx.setLineDash([6,4]);
+    comps.forEach(c=>{ if (!quizHL.has(c.label)) return; const f=footprint(c), m=0.45; ctx.beginPath(); ctx.roundRect((f.x0-m)*GRID,(f.y0-m)*GRID,(f.x1-f.x0+2*m)*GRID,(f.y1-f.y0+2*m)*GRID,8); ctx.stroke(); }); ctx.restore(); }
   for (const c of comps) terminals(c).forEach((t,ti)=>{
     const d=net.deg.get(tkey(c,ti))||0;
     if (d===0){ ctx.strokeStyle='#8e98a6'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(t[0]*GRID,t[1]*GRID,5,0,Math.PI*2); ctx.stroke(); }
@@ -1884,6 +1919,7 @@ function showInfo(name,collapsed){
   if (o) o.onclick=()=>showInfo(name,false); if (c) c.onclick=()=>showInfo(name,true);
 }
 function loadExample(name){
+  if (quiz) closeQuiz();
   comps=[]; links=[]; probes=[]; counters={}; dirty=true; resetSim(); select(null);
   const r=EX[name](); build(); setSpeed(r.speed); scopeZoom=1; setAuto(true); autoT=0; scopeRight=null; scopeMode='time';
   curEx = name==='clear' ? null : name; showInfo(curEx,false);
@@ -1892,6 +1928,191 @@ function loadExample(name){
   if (!running) togglePlay();
 }
 document.getElementById('examples').onchange=e=>{ if (e.target.value){ loadExample(e.target.value); e.target.value=''; } };
+
+// ======================= Exercises: resistor problems drawn as live schematics =======================
+const quizEl=document.getElementById('quiz');
+let quiz=null, quizHL=new Set(), quizScore={ok:0,n:0}, quizTopic='mix', calcOpen=false, calcAns=0;
+const QR=[100,150,220,330,470,560,680,1000,1200,1500,2000,2200,3300,4700,5600,6800,10000];
+const QV=[5,6,9,10,12,15,20,24];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const picks=(a,n)=>{ const s=[...a], o=[]; while (o.length<n && s.length) o.push(s.splice(Math.floor(Math.random()*s.length),1)[0]); return o; };
+const par=(...r)=>1/r.reduce((s,x)=>s+1/x,0);
+const Rn=v=>fmt(v,'Ω'), Vn=v=>fmt(v,'V'), In=v=>fmt(v,'A'), Pn=v=>fmt(v,'W');
+const byLabel=l=>comps.find(c=>c.label===l);
+const vAcross=c=>Math.abs(termV(c,0)-termV(c,1)), iThru=c=>Math.abs((c.e&&c.e.ip[0])||0);
+// circuit layouts (grid units; every two-pin part spans 4 cells)
+const QL={
+  one(Vs,R){ const V=compBetween('V',2,9,2,5,Vs), R1=compBetween('R',8,5,8,9,R[0]), G=addComp('G',2,9,1);
+    addLink(V,1,R1,0); addLink(R1,1,V,0); addLink(G,0,V,0); return {V,R:[R1]}; },
+  series(Vs,R){ const V=compBetween('V',2,9,2,5,Vs), G=addComp('G',2,9,1), out=[];
+    if (R.length===2){ out.push(compBetween('R',5,5,9,5,R[0]), compBetween('R',12,5,12,9,R[1])); }
+    else { out.push(compBetween('R',5,5,9,5,R[0]), compBetween('R',12,5,16,5,R[1]), compBetween('R',19,5,19,9,R[2])); }
+    addLink(V,1,out[0],0); for (let i=0;i<out.length-1;i++) addLink(out[i],1,out[i+1],0); addLink(out[out.length-1],1,V,0); addLink(G,0,V,0);
+    return {V,R:out}; },
+  parallel(Vs,R){ const V=compBetween('V',2,9,2,5,Vs), G=addComp('G',2,9,1);
+    const out=R.map((r,i)=>compBetween('R',8+6*i,5,8+6*i,9,r));
+    addLink(V,1,out[0],0); addLink(out[0],1,V,0); for (let i=1;i<out.length;i++){ addLink(out[i-1],0,out[i],0); addLink(out[i-1],1,out[i],1); }
+    addLink(G,0,V,0); return {V,R:out}; },
+  mixed(Vs,R){ const V=compBetween('V',2,9,2,5,Vs), G=addComp('G',2,9,1);
+    const R1=compBetween('R',5,5,9,5,R[0]), R2=compBetween('R',12,5,12,9,R[1]), R3=compBetween('R',18,5,18,9,R[2]);
+    addLink(V,1,R1,0); addLink(R1,1,R2,0); addLink(R2,0,R3,0); addLink(R2,1,R3,1); addLink(R2,1,V,0); addLink(G,0,V,0);
+    return {V,R:[R1,R2,R3]}; },
+};
+const fixedV=s=>`<bdi dir="ltr">${s}</bdi>`;
+// formulas stay left-to-right inside Arabic text: wrap what follows the last ": ", or the whole line when it starts with a formula
+function bidiStep(s){ const [h,...rest]=s.split('<br>'); let o=h; const k=h.lastIndexOf(': ');
+  const fx=t=>`<div class="fx" dir="ltr">${t}</div>`;
+  if (k>0 && /[\u0600-\u06FF]/.test(h.slice(0,k))) o=h.slice(0,k+1)+fx(h.slice(k+2)); else if (/^[A-Za-z0-9(]/.test(h)) o=fx(h);
+  return [o,...rest].join('<br>'); }
+// each generator returns a problem: text, layout, answer, tempting wrong answers, solution steps, live reading
+const QGEN={
+  ohm(){ const Vs=pick(QV), R=[pick(QR)], I=Vs/R[0];
+    const ask=pick(['I','P']);
+    if (ask==='I') return {topic:'قانون أوم', lay:'one', Vs, R, unit:'A', ans:I,
+      q:`منبع ${fixedV(Vs+' V')} موصول على مقاومة R1 = ${fixedV(Rn(R[0]))}. قديش التيار المار بالمقاومة؟`,
+      wrong:[R[0]/Vs, Vs*R[0], Vs/(R[0]/1000)],
+      steps:[['قانون أوم: I = V / R',['R1']],[`I = ${Vs} / ${R[0]} = <b>${fixedV(In(I))}</b>`,['R1']]],
+      live:()=>iThru(byLabel('R1'))};
+    return {topic:'القدرة', lay:'one', Vs, R, unit:'W', ans:Vs*I,
+      q:`منبع ${fixedV(Vs+' V')} موصول على مقاومة R1 = ${fixedV(Rn(R[0]))}. قديش القدرة اللي بتستهلكها المقاومة (بتتحول حرارة)؟`,
+      wrong:[Vs*Vs*R[0]/1e6, I, Vs/R[0]*R[0]*Vs/1000, Vs*Vs/R[0]*2],
+      steps:[['P = V × I = V² / R',['R1']],[`I = ${Vs} / ${R[0]} = ${fixedV(In(I))}`,['R1']],[`P = ${Vs}² / ${R[0]} = <b>${fixedV(Pn(Vs*I))}</b>`,['R1']]],
+      live:()=>vAcross(byLabel('R1'))*iThru(byLabel('R1'))};
+  },
+  series(){ const n=pick([2,3]), Vs=pick(QV), R=Array.from({length:n},()=>pick(QR)), Rt=R.reduce((a,b)=>a+b,0), I=Vs/Rt;
+    const L=R.map((_,i)=>'R'+(i+1)), list=R.map((r,i)=>fixedV(`${L[i]} = ${Rn(r)}`)).join('، ');
+    const ask=pick(['Req','I','V']), k=Math.floor(Math.random()*n);
+    const s1=[`على التسلسل نفس التيار بيمر بكل المقاومات، فالمقاومات بتنجمع: Req = ${L.join(' + ')}`,L];
+    const s2=[`Req = ${R.join(' + ')} = ${fixedV(Rn(Rt))}`,L];
+    const base={topic:'مقاومات على التسلسل', lay:'series', Vs, R};
+    if (ask==='Req') return {...base, unit:'Ω', ans:Rt, q:`${n} مقاومات على التسلسل: ${list}. قديش المقاومة المكافئة؟`,
+      wrong:[par(...R), Rt/n, Math.max(...R)], steps:[s1,[s2[0].replace(fixedV(Rn(Rt)),'<b>'+fixedV(Rn(Rt))+'</b>'),L]], live:()=>byLabel('V1').value/Math.max(1e-15,iThru(byLabel('V1')))};
+    if (ask==='I') return {...base, unit:'A', ans:I, q:`منبع ${fixedV(Vs+' V')} موصول على ${n} مقاومات على التسلسل: ${list}. قديش التيار بالدارة؟`,
+      wrong:[Vs/R[0], Vs/par(...R), Vs/R.reduce((a,b)=>a+b,0)*n], steps:[s1,s2,[`I = V / Req = ${Vs} / ${Rt} = <b>${fixedV(In(I))}</b>`,['V1',...L]]], live:()=>iThru(byLabel('V1'))};
+    return {...base, unit:'V', ans:I*R[k], q:`منبع ${fixedV(Vs+' V')} موصول على ${n} مقاومات على التسلسل: ${list}. قديش الجهد على ${L[k]}؟`,
+      wrong:[Vs, Vs/n, Vs*(1-R[k]/Rt), Vs/R[k]], steps:[s1,s2,[`I = ${Vs} / ${Rt} = ${fixedV(In(I))}`,L],
+        [`V(${L[k]}) = I × ${L[k]} = ${fixedV(In(I))} × ${R[k]} = <b>${fixedV(Vn(I*R[k]))}</b><br><small>أو مباشرة بقاعدة مقسم الجهد: V × ${L[k]} / Req</small>`,[L[k]]]],
+      live:()=>vAcross(byLabel('R'+(k+1)))};
+  },
+  parallel(){ const n=pick([2,2,3]), Vs=pick(QV), R=picks(QR,n), Rt=par(...R), It=Vs/Rt;
+    const L=R.map((_,i)=>'R'+(i+1)), list=R.map((r,i)=>fixedV(`${L[i]} = ${Rn(r)}`)).join('، ');
+    const ask=pick(['Req','It','Ik']), k=Math.floor(Math.random()*n);
+    const s1=[n===2?`على التفرع: Req = (R1 × R2) / (R1 + R2)<br><small>المكافئة دايماً أصغر من أصغر مقاومة</small>`:`على التفرع: 1/Req = ${L.map(x=>'1/'+x).join(' + ')}<br><small>المكافئة دايماً أصغر من أصغر مقاومة</small>`,L];
+    const s2=[n===2?`Req = (${R[0]} × ${R[1]}) / (${R[0]} + ${R[1]}) = ${fixedV(Rn(Rt))}`:`1/Req = ${R.map(r=>'1/'+r).join(' + ')} ⇒ Req = ${fixedV(Rn(Rt))}`,L];
+    const base={topic:'مقاومات على التفرع', lay:'parallel', Vs, R};
+    if (ask==='Req') return {...base, unit:'Ω', ans:Rt, q:`${n} مقاومات على التفرع: ${list}. قديش المقاومة المكافئة؟`,
+      wrong:[R.reduce((a,b)=>a+b,0), R.reduce((a,b)=>a+b,0)/n, Math.min(...R)/n*1.5], steps:[s1,[s2[0].replace(fixedV(Rn(Rt)),'<b>'+fixedV(Rn(Rt))+'</b>'),L]], live:()=>byLabel('V1').value/Math.max(1e-15,iThru(byLabel('V1')))};
+    if (ask==='It') return {...base, unit:'A', ans:It, q:`منبع ${fixedV(Vs+' V')} موصول على ${n} مقاومات على التفرع: ${list}. قديش التيار الكلي اللي بيطلع من المنبع؟`,
+      wrong:[Vs/R.reduce((a,b)=>a+b,0), Vs/R[0], It/n], steps:[s1,s2,[`I = V / Req = ${Vs} / ${parseFloat(Rt.toPrecision(4))} = <b>${fixedV(In(It))}</b><br><small>أو اجمع تيارات الفروع: ${R.map(r=>fixedV(In(Vs/r))).join(' + ')}</small>`,['V1',...L]]],
+      live:()=>iThru(byLabel('V1'))};
+    return {...base, unit:'A', ans:Vs/R[k], q:`منبع ${fixedV(Vs+' V')} موصول على ${n} مقاومات على التفرع: ${list}. قديش التيار المار بـ ${L[k]}؟`,
+      wrong:[It, It/n, Vs/R.reduce((a,b)=>a+b,0), It-Vs/R[k]||It*2], steps:[[`على التفرع كل فرع عليه نفس جهد المنبع: V(${L[k]}) = ${Vs} V`,[L[k]]],[`I(${L[k]}) = V / ${L[k]} = ${Vs} / ${R[k]} = <b>${fixedV(In(Vs/R[k]))}</b>`,[L[k]]]],
+      live:()=>iThru(byLabel('R'+(k+1)))};
+  },
+  mixed(){ const Vs=pick(QV), R=[pick(QR),...picks(QR,2)], Rp=par(R[1],R[2]), Rt=R[0]+Rp, I=Vs/Rt, Vp=I*Rp;
+    const list=[0,1,2].map(i=>fixedV(`R${i+1} = ${Rn(R[i])}`)).join('، ');
+    const ask=pick(['Req','I','Vp','I2']);
+    const s1=[`R2 و R3 على التفرع: R23 = (${R[1]} × ${R[2]}) / (${R[1]} + ${R[2]}) = ${fixedV(Rn(Rp))}`,['R2','R3']];
+    const s2=[`R1 على التسلسل مع R23: Req = ${R[0]} + ${parseFloat(Rp.toPrecision(4))} = ${fixedV(Rn(Rt))}`,['R1','R2','R3']];
+    const s3=[`التيار الكلي (بيمر بـ R1): I = ${Vs} / ${parseFloat(Rt.toPrecision(4))} = ${fixedV(In(I))}`,['V1','R1']];
+    const s4=[`جهد الفرعين: V23 = I × R23 = ${fixedV(Vn(Vp))}  (أو ${Vs} − I×R1)`,['R2','R3']];
+    const base={topic:'دارة مختلطة', lay:'mixed', Vs, R, q0:`R1 على التسلسل مع ${fixedV('(R2 ∥ R3)')}، والمنبع ${fixedV(Vs+' V')}: ${list}. `};
+    const bold=(s,v)=>[s[0].replace(v,'<b>'+v+'</b>'),s[1]];
+    if (ask==='Req') return {...base, unit:'Ω', ans:Rt, q:base.q0+'قديش المقاومة المكافئة للدارة؟', wrong:[R[0]+R[1]+R[2], par(R[0],R[1],R[2]), par(R[0]+R[1],R[2])],
+      steps:[s1,bold(s2,fixedV(Rn(Rt)))], live:()=>byLabel('V1').value/Math.max(1e-15,iThru(byLabel('V1')))};
+    if (ask==='I') return {...base, unit:'A', ans:I, q:base.q0+'قديش التيار الكلي؟', wrong:[Vs/(R[0]+R[1]+R[2]), Vs/R[0], Vs/par(R[0],R[1],R[2])],
+      steps:[s1,s2,bold(s3,fixedV(In(I)))], live:()=>iThru(byLabel('V1'))};
+    if (ask==='Vp') return {...base, unit:'V', ans:Vp, q:base.q0+'قديش الجهد على R3؟', wrong:[Vs-Vp, Vs/2, Vs*R[2]/(R[0]+R[1]+R[2])],
+      steps:[s1,s2,s3,bold(s4,fixedV(Vn(Vp)))], live:()=>vAcross(byLabel('R3'))};
+    return {...base, unit:'A', ans:Vp/R[1], q:base.q0+'قديش التيار المار بـ R2؟', wrong:[I, I/2, Vs/R[1]],
+      steps:[s1,s2,s3,s4,[`I2 = V23 / R2 = ${parseFloat(Vp.toPrecision(4))} / ${R[1]} = <b>${fixedV(In(Vp/R[1]))}</b>`,['R2']]], live:()=>iThru(byLabel('R2'))};
+  },
+  divider(){ const Vs=pick(QV), R=picks(QR,2), Vo=Vs*R[1]/(R[0]+R[1]);
+    return {topic:'مقسم الجهد', lay:'series', Vs, R, unit:'V', ans:Vo,
+      q:`مقسم جهد: R1 = ${fixedV(Rn(R[0]))} من فوق و R2 = ${fixedV(Rn(R[1]))} لتحت، والدخل ${fixedV(Vs+' V')}. قديش جهد الخرج Vout (الجهد على R2)؟`,
+      wrong:[Vs*R[0]/(R[0]+R[1]), Vs*R[1]/R[0], Vs/2],
+      steps:[['مقسم الجهد = مقاومتين على التسلسل، والجهد بيتوزع حسب نسبة كل مقاومة',['R1','R2']],[`Vout = Vin × R2 / (R1 + R2)`,['R2']],[`Vout = ${Vs} × ${R[1]} / (${R[0]} + ${R[1]}) = <b>${fixedV(Vn(Vo))}</b>`,['R2']]],
+      live:()=>vAcross(byLabel('R2'))};
+  },
+};
+const QTOPICS=[['mix','كل الأنواع'],['series','تسلسل'],['parallel','تفرع'],['mixed','مختلط'],['divider','مقسم جهد'],['ohm','قانون أوم وقدرة']];
+function newQuiz(){
+  const t = quizTopic==='mix' ? pick(Object.keys(QGEN)) : quizTopic, P=QGEN[t]();
+  comps=[]; links=[]; probes=[]; counters={}; dirty=true; resetSim(); select(null); curEx=null; showInfo(null);
+  const made=QL[P.lay](P.Vs,P.R); build(); setSpeed(0.2); renderChips();
+  // four choices: the answer plus the classic mistakes, all shown in the same unit format
+  const seen=new Set([fmt(P.ans,P.unit)]), opts=[P.ans];
+  for (const w of [...P.wrong, P.ans*2, P.ans/2, P.ans*10, P.ans*1.5, P.ans/3]){ if (opts.length>=4) break; const s=fmt(w,P.unit); if (isFinite(w) && w>0 && !seen.has(s)){ seen.add(s); opts.push(w); } }
+  opts.sort(()=>Math.random()-0.5);
+  quiz={...P, ...made, opts, picked:null, shown:0, verify:false};
+  quizHL=new Set(); renderQuiz(); fitView(); save(); if (!running) togglePlay();
+}
+function renderQuiz(){
+  const q=quiz; quizEl.style.display='flex';
+  const optH=q.opts.map((v,i)=>{ let cls=''; if (q.picked!==null){ if (v===q.ans) cls='ok'; else if (i===q.picked) cls='bad'; }
+    return `<button class="qo ${cls}" data-i="${i}" ${q.picked!==null?'disabled':''}><span class="ql">${'أبجد'[i]}</span><span dir="ltr">${fmt(v,q.unit)}</span></button>`; }).join('');
+  const stepsH=q.steps.slice(0,q.shown).map((s,i)=>`<li data-i="${i}">${bidiStep(s[0])}</li>`).join('');
+  const fb = q.picked===null ? '' : q.opts[q.picked]===q.ans ? '<div class="qfb ok">✓ صح! برافو</div>' : `<div class="qfb bad">✗ مو هيك — الجواب الصح <span dir="ltr">${fmt(q.ans,q.unit)}</span>. شوف الحل خطوة خطوة 👇</div>`;
+  quizEl.innerHTML=`<div class="qhead"><b>📝 ${q.topic}</b><span class="qsc">${quizScore.ok} / ${quizScore.n}</span>
+      <select id="qTopic">${QTOPICS.map(([k,n])=>`<option value="${k}" ${k===quizTopic?'selected':''}>${n}</option>`).join('')}</select>
+      <button class="ib" id="qMin" title="تصغير">—</button><button class="ib" id="qClose" title="إغلاق التمارين">✕</button></div>
+    <div class="qbody"><div class="qtext">${q.q}</div>
+    <div class="qopts">${optH}</div>${fb}
+    ${q.shown?`<ol class="qsteps">${stepsH}</ol>`:''}
+    ${q.verify?`<div class="qlive">🔬 قراءة المحاكاة الحية: <b dir="ltr" id="qLive">…</b> · المتوقع بالحساب: <bdi dir="ltr">${fmt(q.ans,q.unit)}</bdi><br><small>غيّر أي قيمة بالقرص وشوف كيف بتتغير القراءة</small></div>`:''}
+    <div class="qbtns"><button class="sb" id="qStep">${q.shown>=q.steps.length?'✓ اكتمل الحل':q.shown?'💡 الخطوة التالية':'💡 الحل خطوة خطوة'}</button>
+      <button class="sb ${q.verify?'on':''}" id="qVer">🔬 تحقق بالمحاكاة</button><button class="sb ${calcOpen?'on':''}" id="qCalc">🧮 آلة حاسبة</button><button class="sb nx" id="qNext">سؤال جديد ⟵</button></div>
+    ${calcOpen?calcHTML():''}</div>`;
+  const $=id=>document.getElementById(id);
+  quizEl.querySelectorAll('.qo').forEach(b=>b.onclick=()=>{ q.picked=+b.dataset.i; quizScore.n++; if (q.opts[q.picked]===q.ans) quizScore.ok++; else if (!q.shown) q.shown=1; hlStep(); renderQuiz(); });
+  quizEl.querySelectorAll('.qsteps li').forEach(li=>li.onclick=()=>{ quizHL=new Set(q.steps[+li.dataset.i][1]); });
+  $('qStep').onclick=()=>{ if (q.shown<q.steps.length){ q.shown++; hlStep(); renderQuiz(); } };
+  $('qVer').onclick=()=>{ q.verify=!q.verify; renderQuiz(); };
+  $('qCalc').onclick=()=>{ calcOpen=!calcOpen; renderQuiz(); if (calcOpen) $('cIn').focus(); };
+  $('qNext').onclick=newQuiz;
+  $('qTopic').onchange=e=>{ quizTopic=e.target.value; newQuiz(); };
+  $('qMin').onclick=()=>{ quizEl.classList.add('mini'); quizEl.innerHTML=`<button class="ib" id="qOpen">📝 ${q.topic}</button>`; $('qOpen').onclick=()=>{ quizEl.classList.remove('mini'); renderQuiz(); fitView(); }; fitView(); };
+  $('qClose').onclick=closeQuiz;
+  if (calcOpen) wireCalc();
+}
+function hlStep(){ const s=quiz.steps[Math.max(0,quiz.shown-1)]; quizHL=new Set(quiz.shown?s[1]:[]); }
+function closeQuiz(){ quiz=null; quizHL=new Set(); quizEl.style.display='none'; quizEl.classList.remove('mini'); fitView(); }
+function quizTick(){ if (!quiz || !quiz.verify) return; const el=document.getElementById('qLive'); if (!el) return; let v; try{ v=quiz.live(); }catch(_){ v=NaN; } el.textContent=fmt(v,quiz.unit); }
+// ---- calculator: SI suffixes (k, m, µ…), ∥ for parallel resistors, √, ^ and "ans" ----
+function calcHTML(){
+  const K=['7','8','9','÷','(',')','4','5','6','×','k','m','1','2','3','−','M','µ','0','.','ans','+','∥','√'];
+  return `<div class="qcalc"><div class="crow"><input id="cIn" dir="ltr" placeholder="مثال: 12 / (1k + 2k∥3k)" autocomplete="off"><button class="sb" id="cEq">=</button><button class="sb" id="cC">C</button></div>
+    <div class="cout" id="cOut" dir="ltr"></div><div class="ckeys">${K.map(k=>`<button class="sb" data-k="${k}">${k}</button>`).join('')}</div>
+    <small>∥ يعني على التفرع: <span dir="ltr">1k∥1k = 500</span> — والنتيجة بتنكتب بالبادئات (k، m، µ)</small></div>`;
+}
+function calcEval(src){
+  const s=src.replace(/\s+/g,'').replace(/×|\*/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\|\|/g,'∥').replace(/sqrt/gi,'√').replace(/Ω|ohm/gi,'');
+  let i=0; const SI={p:1e-12,n:1e-9,u:1e-6,'µ':1e-6,m:1e-3,k:1e3,K:1e3,M:1e6,G:1e9};
+  const peek=()=>s[i], eat=c=>{ if (s[i]===c){ i++; return true; } return false; };
+  const atom=()=>{ if (eat('(')){ const v=sum(); if (!eat(')')) throw 0; return v; }
+    if (eat('√')) return Math.sqrt(unary());
+    if (s.startsWith('ans',i)){ i+=3; return calcAns; }
+    const m=s.slice(i).match(/^(\d*\.?\d+(?:e[-+]?\d+)?)([pnuµmkKMG]?)/); if (!m) throw 0; i+=m[0].length; return parseFloat(m[1])*(m[2]?SI[m[2]]:1); };
+  const pow=()=>{ const b=atom(); return eat('^') ? Math.pow(b,unary()) : b; };
+  const unary=()=>eat('-')?-unary():eat('+')?unary():pow();
+  const prod=()=>{ let v=unary(); for(;;){ if (eat('*')) v*=unary(); else if (eat('/')) v/=unary(); else if (/[\d(√a.]/.test(peek()||'')) v*=unary(); else return v; } };
+  const prl=()=>{ let v=prod(); while (eat('∥')) v=par(v,prod()); return v; };
+  const sum=()=>{ let v=prl(); for(;;){ if (eat('+')) v+=prl(); else if (eat('-')) v-=prl(); else return v; } };
+  const v=sum(); if (i<s.length) throw 0; return v;
+}
+function wireCalc(){
+  const inp=document.getElementById('cIn'), out=document.getElementById('cOut');
+  const run=fin=>{ if (!inp.value.trim()){ out.textContent=''; return; }
+    try{ const v=calcEval(inp.value); out.textContent='= '+(Math.abs(v)>=1e-3&&Math.abs(v)<1e4 ? parseFloat(v.toPrecision(6)) : v.toPrecision(4))+'   ≈ '+fmt(v,'').trim(); out.className='cout';
+      if (fin){ calcAns=v; } }catch(_){ out.textContent = fin ? 'صيغة غير مفهومة' : ''; out.className='cout err'; } };
+  inp.oninput=()=>run(false);
+  inp.onkeydown=e=>{ if (e.key==='Enter'){ run(true); } };
+  document.getElementById('cEq').onclick=()=>run(true);
+  document.getElementById('cC').onclick=()=>{ inp.value=''; run(false); inp.focus(); };
+  quizEl.querySelectorAll('.ckeys .sb').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, p=inp.selectionStart??inp.value.length;
+    inp.value=inp.value.slice(0,p)+k+inp.value.slice(inp.selectionEnd??p); const np=p+k.length; inp.setSelectionRange(np,np); run(false); if (innerWidth>760) inp.focus(); });
+}
+document.getElementById('bQuiz').onclick=()=>{ if (quiz && quizEl.style.display==='flex' && !quizEl.classList.contains('mini')) closeQuiz(); else { quizEl.classList.remove('mini'); newQuiz(); } };
 
 // ======================= Persistence =======================
 let saveT=null;
@@ -1972,6 +2193,7 @@ function frame(ts){
     if (stepsUI>4 && flips>stepsUI*0.3) ws.push({info:true,t:'البوابة تهتز أسرع من خطوة المحاكاة — خفّض سرعة الزمن ⏱ أو كبّر tpd لترى الاهتزاز'});
     stepsUI=0;
     if (ts-meterT>300){ meterT=ts; comps.forEach(c=>{ if (c.type==='AVO') meterTick(c); }); }
+    quizTick();
     if (net.elems.some(e=>e.ip.some(q=>Math.abs(q||0)>50))) ws.push({t:'⚡ دارة قصر — تيار ضخم جداً'});
     const html=ws.map(w=>`<div class="${w.info?'info':''}">${w.t}</div>`).join('');
     if (html!==lastWarn){ warnEl.innerHTML=html; lastWarn=html; }
